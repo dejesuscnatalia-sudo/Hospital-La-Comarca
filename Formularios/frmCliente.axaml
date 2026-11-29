@@ -1,0 +1,53 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="LicoreriaElMaguey.Formularios.frmCliente"
+        Title="Clientes"
+        Width="1120" Height="660"
+        WindowStartupLocation="CenterOwner">
+    <Grid ColumnDefinitions="320,*" Margin="14">
+        <ScrollViewer Grid.Column="0" Margin="0,0,14,0">
+            <StackPanel Spacing="6">
+                <TextBlock Classes="titulo" Text="Cliente" />
+                <Grid ColumnDefinitions="*,*">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="ID" />
+                        <TextBox x:Name="txtId" IsReadOnly="True" Watermark="(nuevo)" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Spacing="4" Margin="8,0,0,0">
+                        <TextBlock Text="Estado" />
+                        <TextBox x:Name="txtEstado" IsReadOnly="True" />
+                    </StackPanel>
+                </Grid>
+                <TextBlock Text="Nombre *" />
+                <TextBox x:Name="txtNombre" MaxLength="35" />
+                <TextBlock Text="Apellido paterno" />
+                <TextBox x:Name="txtApellidoP" MaxLength="35" />
+                <TextBlock Text="Apellido materno" />
+                <TextBox x:Name="txtApellidoM" MaxLength="35" />
+                <TextBlock Text="RFC * (13)" />
+                <TextBox x:Name="txtRfc" MaxLength="13" />
+                <TextBlock Text="Fecha de nacimiento * (mayor de 18)" />
+                <CalendarDatePicker x:Name="dtpFechaNac" SelectedDateFormat="Short" />
+                <TextBlock Text="Teléfono (10 dígitos)" />
+                <TextBox x:Name="txtTelefono" MaxLength="10" />
+                <TextBlock Text="Correo" />
+                <TextBox x:Name="txtCorreo" MaxLength="100" />
+                <TextBlock Text="Razón social" />
+                <TextBox x:Name="txtRazonSocial" MaxLength="120" />
+                <TextBlock Text="Código postal" />
+                <TextBox x:Name="txtCodigoPostal" MaxLength="5" />
+                <WrapPanel Margin="0,10,0,0">
+                    <Button Content="Nuevo" Margin="0,0,6,6" Click="btnNuevo_Click" />
+                    <Button Content="Guardar" Margin="0,0,6,6" Classes="accent" Click="btnGuardar_Click" />
+                    <Button Content="Dar de baja" Margin="0,0,6,6" Click="btnBaja_Click" />
+                    <Button Content="Reactivar" Margin="0,0,6,6" Click="btnReactivar_Click" />
+                </WrapPanel>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Grid Grid.Column="1">
+            <DataGrid x:Name="dgDatos" SelectionChanged="dgDatos_SelectionChanged" />
+            <TextBlock x:Name="lblVacio" Classes="vacio" Text="Sin clientes" IsVisible="False" />
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,42 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="LicoreriaElMaguey.Formularios.MainWindow"
+        Title="Licorería El Maguey"
+        Width="620" Height="600"
+        WindowStartupLocation="CenterScreen">
+    <ScrollViewer>
+        <StackPanel Margin="24" Spacing="14">
+            <TextBlock Text="Licorería El Maguey" FontSize="26" FontWeight="Bold" />
+            <TextBlock Text="Menú general" Foreground="Gray" Margin="0,-10,0,4" />
+
+            <TextBlock Classes="titulo" Text="Operación" />
+            <WrapPanel>
+                <Button Content="Ventas" Width="170" Height="44" Margin="0,0,8,8" Classes="accent" Click="btnVentas_Click" />
+                <Button Content="Pedidos a proveedor" Width="170" Height="44" Margin="0,0,8,8" Classes="accent" Click="btnPedidos_Click" />
+                <Button Content="Productos" Width="170" Height="44" Margin="0,0,8,8" Click="btnProductos_Click" />
+            </WrapPanel>
+
+            <TextBlock Classes="titulo" Text="Personas" />
+            <WrapPanel>
+                <Button Content="Clientes" Width="170" Margin="0,0,8,8" Click="btnClientes_Click" />
+                <Button Content="Empleados" Width="170" Margin="0,0,8,8" Click="btnEmpleados_Click" />
+                <Button Content="Proveedores" Width="170" Margin="0,0,8,8" Click="btnProveedores_Click" />
+            </WrapPanel>
+
+            <TextBlock Classes="titulo" Text="Catálogos" />
+            <WrapPanel>
+                <Button Content="Marcas" Width="170" Margin="0,0,8,8" Click="btnMarcas_Click" />
+                <Button Content="Tipos de alcohol" Width="170" Margin="0,0,8,8" Click="btnTipos_Click" />
+                <Button Content="Clasificaciones" Width="170" Margin="0,0,8,8" Click="btnClasificaciones_Click" />
+                <Button Content="Puestos de trabajo" Width="170" Margin="0,0,8,8" Click="btnPuestos_Click" />
+                <Button Content="Formatos de pago" Width="170" Margin="0,0,8,8" Click="btnFormasPago_Click" />
+            </WrapPanel>
+
+            <TextBlock Classes="titulo" Text="Administración" />
+            <WrapPanel>
+                <Button Content="Respaldo y restauración" Width="200" Margin="0,0,8,8" Click="btnRespaldo_Click" />
+                <Button Content="Probar conexión" Width="170" Margin="0,0,8,8" Click="btnProbar_Click" />
+            </WrapPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Window>
