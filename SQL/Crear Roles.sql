@@ -17,23 +17,23 @@ GO
 
 -- ---------- Administradores de base de datos (equipo) ----------
 IF NOT EXISTS (SELECT 1 FROM sys.server_principals WHERE name = 'dba_liz')
-    CREATE LOGIN dba_liz WITH PASSWORD = 'Cambia_Esta-DBA1#01', CHECK_POLICY = ON;
+    CREATE LOGIN dba_liz WITH PASSWORD = 'El_Maguey-DBA1#01', CHECK_POLICY = ON;
 
-IF NOT EXISTS (SELECT 1 FROM sys.server_principals WHERE name = 'dba_companero')
-    CREATE LOGIN dba_companero WITH PASSWORD = 'Cambia_Esta-DBA2#01', CHECK_POLICY = ON;
+IF NOT EXISTS (SELECT 1 FROM sys.server_principals WHERE name = 'dba_nat')
+    CREATE LOGIN dba_companero WITH PASSWORD = 'El_Maguey-DBA2#01', CHECK_POLICY = ON;
 
 ALTER SERVER ROLE sysadmin ADD MEMBER dba_liz;
 ALTER SERVER ROLE sysadmin ADD MEMBER dba_companero;
 
 -- ---------- Usuarios de la aplicación ----------
 IF NOT EXISTS (SELECT 1 FROM sys.server_principals WHERE name = 'dueno_maguey')
-    CREATE LOGIN dueno_maguey WITH PASSWORD = 'Cambia_Esta-Dueno#01', CHECK_POLICY = ON;
+    CREATE LOGIN dueno_maguey WITH PASSWORD = 'El_Maguey-Dueno#01', CHECK_POLICY = ON;
 
 IF NOT EXISTS (SELECT 1 FROM sys.server_principals WHERE name = 'jefecajeros_maguey')
-    CREATE LOGIN jefecajeros_maguey WITH PASSWORD = 'Cambia_Esta-JefeCaj#01', CHECK_POLICY = ON;
+    CREATE LOGIN jefecajeros_maguey WITH PASSWORD = 'El_Maguey-JefeCaj#01', CHECK_POLICY = ON;
 
 IF NOT EXISTS (SELECT 1 FROM sys.server_principals WHERE name = 'cajero1_maguey')
-    CREATE LOGIN cajero1_maguey WITH PASSWORD = 'Cambia_Esta-Cajero1#01', CHECK_POLICY = ON;
+    CREATE LOGIN cajero1_maguey WITH PASSWORD = 'El_Maguey-Cajero1#01', CHECK_POLICY = ON;
 GO
 
 /* =====================================================================
