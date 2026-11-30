@@ -1,0 +1,9 @@
+{
+    // Copia este archivo como "conexion.json" y pon tus datos. conexion.json NO se sube.
+    // Azure: "IP_PUBLICA,1433"   |   Local: "localhost"
+    "Servidor": "IP_PUBLICA,1433",
+    "BaseDatos": "LICORERIA_EL_MAGUEY",
+    // Vacío ("") = autenticación de Windows en un servidor local
+    "Usuario": "tu_usuario",
+    "Password": "tu_password"
+}

@@ -14,9 +14,18 @@ namespace LicoreriaElMaguey.Formularios
         public frmRespaldo()
         {
             InitializeComponent();
-            lblBaseDatos.Text = $"Base de datos: {_respaldo.BaseDatos}   ·   Servidor: {_respaldo.Servidor}";
+            
             Opened += (_, _) =>
             {
+                try
+                {
+                    lblBaseDatos.Text = $"Base de datos: {_respaldo.BaseDatos}   ·   Servidor: {_respaldo.Servidor}";
+                }
+                catch (Exception ex)
+                {
+                    _ = clsUtilerias.MostrarError(this, ex);
+                    return;
+                }
                 txtCarpeta.Text = _respaldo.CarpetaPredeterminada();
                 CargarHistorial();
             };

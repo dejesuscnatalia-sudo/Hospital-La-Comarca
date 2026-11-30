@@ -164,7 +164,7 @@ namespace LicoreriaElMaguey.Clases
                 case 2:
                 case 53:
                 case 18456:
-                    return "No se pudo conectar al servidor. Revisa la cadena de conexión en Clases/clsGlobal.cs.\n\nDetalle: " + ex.Message;
+                    return "No se pudo conectar al servidor. Revisa los datos de conexion.json.\n\nDetalle: " + ex.Message;
                 default:
                     return ex.Message;
             }

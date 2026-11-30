@@ -483,3 +483,8 @@ $RECYCLE.BIN/
 
 # Comprimidos 
 *.zip
+
+# Privado del proyecto: NO SE SUBE
+conexion.json
+*.pem
+*.bak
