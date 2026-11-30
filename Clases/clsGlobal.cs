@@ -1,43 +1,63 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Avalonia;
-using Avalonia.Controls.ApplicationLifetimes;
+using System.Text.Json;
+using Microsoft.Data.SqlClient;
 
-namespace Hospital_La_Comarca.Clases{
-    internal class clsGlobal
+namespace LicoreriaElMaguey.Clases
+{
+    /// La cadena de conexión se arma con conexion.json (que está en .gitignore).
+    /// Orden: 1) variable de entorno LICORERIA_CONEXION  2) conexion.json junto al ejecutable.
+    internal static class clsGlobal
     {
-        static public string _dbn = "dbEscolar";
-        
-        //static public string _server = @"void\sqlserver2025";   // original (Windows)
-        // En Windows (Podman) y en Linux (Fedora/Debian) el servidor puede ser distinto
-        static public string _server = OperatingSystem.IsWindows() ? "127.0.0.1,1433" : "localhost,1433";
-        static public string _psswd = "Liz.142857"; //Esto se tiene q ajustar para q funcione en el entorno de las 2 
-        
-        //static public string _sec = "Integrated Security=True";   // original: autenticacion de Windows, no existe en Linux. Hay q ver si te jala el q yo tengo
-        static public string _sec = "TrustServerCertificate=True";   // el contenedor usa un certificado propio
-        static public string _UserID = "sa";
-        static public string conexion = $"Data Source={_server}; Initial Catalog={_dbn};User ID={_UserID};Password={_psswd};{_sec}";
-        //$"Data Source={_server};Initial Catalog={_dbn};Persist Security Info=True;User ID={_UserID};Password={_psswd};Encrypt=False;Trusted_Connection=True;"; 
-        
-        /*
-        // Esto puede morir, despues vemos si se implementa algo parecido
-        static public int _idUsuario;
-        static public string _usuario;
-        static public byte _rol;          // 1 = usuario, 2 = admin
-        static public bool EsAdmin
+        private const string ARCHIVO = "conexion.json";
+        private const string VARIABLE_ENTORNO = "LICORERIA_CONEXION";
+
+        private static string _conexion;
+
+        // Se lee una sola vez, la primera vez que se usa. El resto del proyecto no cambia.
+        public static string conexion => _conexion ??= CargarConexion();
+
+        private class DatosConexion
         {
-            get { return _rol == 2; }
+            public string Servidor { get; set; } = "localhost";
+            public string BaseDatos { get; set; } = "LICORERIA_EL_MAGUEY";
+            public string Usuario { get; set; } = "";
+            public string Password { get; set; } = "";
         }
-        */
-        
-        // Reemplazo de Application.Exit() de WinForms: cierra todo el programa
-        static public void Salir()
+
+        private static string CargarConexion()
         {
-            if (Application.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
-                desktop.Shutdown();
+            string deEntorno = Environment.GetEnvironmentVariable(VARIABLE_ENTORNO);
+            if (!string.IsNullOrWhiteSpace(deEntorno))
+                return deEntorno;
+
+            string ruta = Path.Combine(AppContext.BaseDirectory, ARCHIVO);
+            if (!File.Exists(ruta))
+                throw new Exception(
+                    $"No se encontró el archivo {ARCHIVO}.\n\n" +
+                    "Copia conexion.ejemplo.json como conexion.json en la carpeta del proyecto, " +
+                    "escribe tus datos de conexión y vuelve a compilar.");
+
+            DatosConexion datos = JsonSerializer.Deserialize<DatosConexion>(
+                File.ReadAllText(ruta),
+                new JsonSerializerOptions { PropertyNameCaseInsensitive = true, ReadCommentHandling = JsonCommentHandling.Skip });
+
+            // SqlConnectionStringBuilder evita problemas si la contraseña trae ; o comillas
+            SqlConnectionStringBuilder cadena = new SqlConnectionStringBuilder
+            {
+                DataSource = datos.Servidor,
+                InitialCatalog = datos.BaseDatos,
+                TrustServerCertificate = true,
+                ConnectTimeout = 15
+            };
+
+            if (string.IsNullOrWhiteSpace(datos.Usuario))
+                cadena.IntegratedSecurity = true;   // vacío = autenticación de Windows (servidor local)
+            else
+            {
+                cadena.UserID = datos.Usuario;
+                cadena.Password = datos.Password;
+            }
+
+            return cadena.ConnectionString;
         }
     }
 }

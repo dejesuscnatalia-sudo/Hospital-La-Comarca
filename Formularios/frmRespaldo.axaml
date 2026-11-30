@@ -1,0 +1,71 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="LicoreriaElMaguey.Formularios.frmRespaldo"
+        Title="Respaldo y restauración"
+        Width="1180" Height="720"
+        WindowStartupLocation="CenterOwner">
+    <Grid ColumnDefinitions="480,*" Margin="14">
+
+        <!-- ===================== ACCIONES ===================== -->
+        <Grid Grid.Column="0" RowDefinitions="Auto,Auto,Auto,*" Margin="0,0,14,0">
+            <StackPanel Grid.Row="0" Spacing="2">
+                <TextBlock Classes="titulo" Text="Respaldo y restauración" />
+                <TextBlock x:Name="lblBaseDatos" Foreground="Gray" />
+                <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="Gray" Margin="0,4,0,0"
+                           Text="Las rutas son del equipo donde corre SQL Server. La cuenta del servicio de SQL Server necesita permiso sobre esa carpeta." />
+            </StackPanel>
+
+            <!-- Respaldo completo -->
+            <Border Grid.Row="1" Margin="0,12,0,0" Padding="10" CornerRadius="6" Background="#F4F4F4">
+                <StackPanel Spacing="6">
+                    <TextBlock Text="Respaldo completo" FontWeight="SemiBold" />
+                    <TextBlock Text="Carpeta de destino" />
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBox x:Name="txtCarpeta" Watermark="C:\Respaldos" />
+                        <Button Grid.Column="1" Content="Examinar..." Margin="6,0,0,0" Click="btnExaminarCarpeta_Click" />
+                    </Grid>
+                    <Button x:Name="btnRespaldar" Content="Crear respaldo completo" Classes="accent" Click="btnRespaldar_Click" />
+                </StackPanel>
+            </Border>
+
+            <!-- Restauración -->
+            <Border Grid.Row="2" Margin="0,12,0,0" Padding="10" CornerRadius="6" Background="#F4F4F4">
+                <StackPanel Spacing="6">
+                    <TextBlock Text="Restaurar base de datos" FontWeight="SemiBold" />
+                    <TextBlock Text="Archivo de respaldo (.bak)" />
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBox x:Name="txtArchivo" Watermark="Elige un archivo o un respaldo del historial" />
+                        <Button Grid.Column="1" Content="Examinar..." Margin="6,0,0,0" Click="btnExaminarArchivo_Click" />
+                    </Grid>
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <Button x:Name="btnVerificar" Content="Verificar respaldo" Click="btnVerificar_Click" />
+                        <Button x:Name="btnRestaurar" Content="Restaurar" Click="btnRestaurar_Click" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Bitácora (evidencia de lo que respondió el servidor) -->
+            <Grid Grid.Row="3" RowDefinitions="Auto,*" Margin="0,12,0,0">
+                <TextBlock Text="Bitácora del servidor" FontWeight="SemiBold" Margin="0,0,0,4" />
+                <TextBox Grid.Row="1" x:Name="txtBitacora" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap"
+                         FontFamily="Consolas,Menlo,monospace" FontSize="12" />
+            </Grid>
+        </Grid>
+
+        <!-- ===================== HISTORIAL ===================== -->
+        <TabControl Grid.Column="1">
+            <TabItem Header="Respaldos realizados">
+                <Grid>
+                    <DataGrid x:Name="dgRespaldos" SelectionChanged="dgRespaldos_SelectionChanged" />
+                    <TextBlock x:Name="lblSinRespaldos" Classes="vacio" Text="Sin respaldos" IsVisible="False" />
+                </Grid>
+            </TabItem>
+            <TabItem Header="Restauraciones realizadas">
+                <Grid>
+                    <DataGrid x:Name="dgRestauraciones" />
+                    <TextBlock x:Name="lblSinRestauraciones" Classes="vacio" Text="Sin restauraciones" IsVisible="False" />
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>

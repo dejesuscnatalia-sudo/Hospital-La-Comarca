@@ -1,0 +1,26 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="LicoreriaElMaguey.Formularios.frmFormaPago"
+        Title="Formatos de pago"
+        Width="760" Height="460"
+        WindowStartupLocation="CenterOwner">
+    <Grid ColumnDefinitions="280,*" Margin="14">
+        <StackPanel Grid.Column="0" Spacing="6" Margin="0,0,14,0">
+            <TextBlock Classes="titulo" Text="Formato de pago" />
+            <TextBlock Text="ID" />
+            <TextBox x:Name="txtId" IsReadOnly="True" Watermark="(nuevo)" />
+            <TextBlock Text="Nombre *" />
+            <TextBox x:Name="txtNombre" MaxLength="35" Watermark="Efectivo, Tarjeta, Transferencia..." />
+            <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,10,0,0">
+                <Button Content="Nuevo" Click="btnNuevo_Click" />
+                <Button Content="Guardar" Classes="accent" Click="btnGuardar_Click" />
+                <Button Content="Eliminar" Click="btnEliminar_Click" />
+            </StackPanel>
+        </StackPanel>
+
+        <Grid Grid.Column="1">
+            <DataGrid x:Name="dgDatos" SelectionChanged="dgDatos_SelectionChanged" />
+            <TextBlock x:Name="lblVacio" Classes="vacio" Text="Sin formatos de pago" IsVisible="False" />
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,38 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="LicoreriaElMaguey.Formularios.frmProveedor"
+        Title="Proveedores"
+        Width="1020" Height="560"
+        WindowStartupLocation="CenterOwner">
+    <Grid ColumnDefinitions="300,*" Margin="14">
+        <ScrollViewer Grid.Column="0" Margin="0,0,14,0">
+            <StackPanel Spacing="6">
+                <TextBlock Classes="titulo" Text="Proveedor" />
+                <TextBlock Text="ID" />
+                <TextBox x:Name="txtId" IsReadOnly="True" Watermark="(nuevo)" />
+                <TextBlock Text="Empresa *" />
+                <TextBox x:Name="txtEmpresa" MaxLength="90" />
+                <TextBlock Text="Agente de ventas *" />
+                <TextBox x:Name="txtAgente" MaxLength="90" />
+                <TextBlock Text="Teléfono * (10 dígitos)" />
+                <TextBox x:Name="txtTelefono" MaxLength="10" />
+                <TextBlock Text="Correo" />
+                <TextBox x:Name="txtCorreo" MaxLength="100" />
+                <TextBlock Text="Cuenta CLABE (18 dígitos)" />
+                <TextBox x:Name="txtClabe" MaxLength="18" />
+                <TextBlock Text="Formato de pago *" />
+                <ComboBox x:Name="cbFormatoPago" PlaceholderText="Selecciona..." />
+                <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,10,0,0">
+                    <Button Content="Nuevo" Click="btnNuevo_Click" />
+                    <Button Content="Guardar" Classes="accent" Click="btnGuardar_Click" />
+                    <Button Content="Eliminar" Click="btnEliminar_Click" />
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Grid Grid.Column="1">
+            <DataGrid x:Name="dgDatos" SelectionChanged="dgDatos_SelectionChanged" />
+            <TextBlock x:Name="lblVacio" Classes="vacio" Text="Sin proveedores" IsVisible="False" />
+        </Grid>
+    </Grid>
+</Window>
