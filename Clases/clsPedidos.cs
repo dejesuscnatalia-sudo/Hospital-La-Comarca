@@ -73,7 +73,14 @@ namespace LicoreriaElMaguey.Clases
             clsConexion cn = new clsConexion(SP, CommandType.StoredProcedure);
             cn.AgregarParametro("@opciones", 1);
             cn.AgregarParametro("@id_pedido", 0);
-            return cn.Consultar().Tables["Tabla"];
+            DataTable dt = cn.Consultar().Tables["Tabla"];
+
+            // bINVENTARIO_APLICADO (03_Triggers.sql) se muestra como texto legible
+            dt.Columns.Add("RECIBIDO", typeof(string));
+            foreach (DataRow r in dt.Rows)
+                r["RECIBIDO"] = dt.Columns.Contains("bINVENTARIO_APLICADO") && r["bINVENTARIO_APLICADO"] is bool b && b
+                    ? "Sí" : "Pendiente";
+            return dt;
         }
 
         /// <summary>Opción 1 con id: carga el encabezado en las propiedades y el detalle en Detalle.</summary>
@@ -119,6 +126,19 @@ namespace LicoreriaElMaguey.Clases
             // Copia del DataTable solo con las columnas del tipo tabla, en su orden
             cn.AgregarTabla("@detalle", TIPO_DETALLE, Detalle.DefaultView.ToTable(false, COLUMNAS_SP));
             return cn.Ejecutar();
+        }
+
+        /// <summary>
+        /// sp_recibir_pedido: suma el detalle del pedido al inventario y lo marca como recibido,
+        /// todo en una transacción (COMMIT / ROLLBACK en el servidor).
+        /// </summary>
+        public string Recibir(DateTime? fechaLlegada)
+        {
+            clsConexion cn = new clsConexion("sp_recibir_pedido", CommandType.StoredProcedure);
+            cn.AgregarParametro("@id_pedido", IdPedido);
+            cn.AgregarParametro("@fecha_llegada", fechaLlegada);
+            cn.Ejecutar();
+            return $"Pedido {IdPedido} recibido. El inventario se actualizó.";
         }
 
         /// <summary>Opción 3: borra detalle y encabezado.</summary>

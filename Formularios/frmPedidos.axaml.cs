@@ -56,7 +56,8 @@ namespace LicoreriaElMaguey.Formularios
                     ("vNAME_EMPRESA", "Proveedor"),
                     ("iTOTAL_LIQUIDAR", "Total"),
                     ("dtFECHA_LLEGADAPED", "Llegada"),
-                    ("dtFECHA_LIQUIDACION", "Liquidado"));
+                    ("dtFECHA_LIQUIDACION", "Liquidado"),
+                    ("RECIBIDO", "En inventario"));
             }
             catch (Exception ex)
             {
@@ -179,6 +180,32 @@ namespace LicoreriaElMaguey.Formularios
                 _pedido.FechaLiquidacion = dtpLiquidacion.SelectedDate?.Date;
                 await clsUtilerias.Mostrar(this, _pedido.Guardar());
                 Nuevo();
+                CargarLista();
+            }
+            catch (Exception ex)
+            {
+                await clsUtilerias.MostrarError(this, ex);
+            }
+        }
+
+        private async void btnRecibir_Click(object sender, RoutedEventArgs e)
+        {
+            int id = clsUtilerias.Entero(txtId.Text);
+            if (id == 0)
+            {
+                await clsUtilerias.Mostrar(this, "Selecciona un pedido de la lista.");
+                return;
+            }
+            if (!await clsUtilerias.Confirmar(this,
+                    $"¿Registrar la llegada del pedido {id}? Las cantidades se sumarán al inventario y el pedido ya no podrá modificarse."))
+                return;
+            try
+            {
+                _pedido.IdPedido = id;
+                DateTime? llegada = dtpLlegada.SelectedDate?.Date ?? DateTime.Now;
+                await clsUtilerias.Mostrar(this, _pedido.Recibir(llegada));
+                Nuevo();
+                CargarCombos();
                 CargarLista();
             }
             catch (Exception ex)

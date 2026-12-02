@@ -19,7 +19,7 @@ GO
 IF NOT EXISTS (SELECT 1 FROM sys.server_principals WHERE name = 'dba_liz')
     CREATE LOGIN dba_liz WITH PASSWORD = 'El_Maguey-DBA1#01', CHECK_POLICY = ON;
 
-IF NOT EXISTS (SELECT 1 FROM sys.server_principals WHERE name = 'dba_nat')
+IF NOT EXISTS (SELECT 1 FROM sys.server_principals WHERE name = 'dba_companero')
     CREATE LOGIN dba_companero WITH PASSWORD = 'El_Maguey-DBA2#01', CHECK_POLICY = ON;
 
 ALTER SERVER ROLE sysadmin ADD MEMBER dba_liz;

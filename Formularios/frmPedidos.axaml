@@ -55,6 +55,8 @@
                     <Button Content="Nuevo" Click="btnNuevo_Click" />
                     <Button Content="Guardar pedido" Classes="accent" Click="btnGuardar_Click" />
                     <Button Content="Eliminar pedido" Click="btnEliminar_Click" />
+                    <Button Content="Recibir en almacén" Click="btnRecibir_Click"
+                            ToolTip.Tip="Suma el pedido al inventario (sp_recibir_pedido)" />
                 </StackPanel>
             </Grid>
         </Grid>
