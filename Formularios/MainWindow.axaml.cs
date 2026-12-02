@@ -27,6 +27,7 @@ namespace LicoreriaElMaguey.Formularios
         private void btnPuestos_Click(object sender, RoutedEventArgs e) => Abrir(new frmPuestos());
         private void btnFormasPago_Click(object sender, RoutedEventArgs e) => Abrir(new frmFormaPago());
         private void btnRespaldo_Click(object sender, RoutedEventArgs e) => Abrir(new frmRespaldo());
+        private void btnReportes_Click(object sender, RoutedEventArgs e) => Abrir(new frmReportes());
 
         private async void btnProbar_Click(object sender, RoutedEventArgs e)
         {

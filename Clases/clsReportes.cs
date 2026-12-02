@@ -22,7 +22,7 @@ namespace LicoreriaElMaguey.Clases
         {
             new Reporte
             {
-                Nombre = "Resumen de ventas (vw_resumen_ventas)",
+                Nombre = "Resumen de ventas", //(vw_resumen_ventas)
                 Sentencia = "SELECT * FROM dbo.vw_resumen_ventas " +
                             "WHERE FECHA >= @inicio AND FECHA < DATEADD(DAY, 1, @fin) ORDER BY FECHA;",
                 UsaFechas = true,
@@ -30,7 +30,7 @@ namespace LicoreriaElMaguey.Clases
             },
             new Reporte
             {
-                Nombre = "Detalle de ventas (vw_detalle_ventas)",
+                Nombre = "Detalle de ventas",//(vw_detalle_ventas)
                 Sentencia = "SELECT * FROM dbo.vw_detalle_ventas " +
                             "WHERE FECHA >= @inicio AND FECHA < DATEADD(DAY, 1, @fin) ORDER BY FOLIO, PRODUCTO;",
                 UsaFechas = true,
@@ -38,32 +38,32 @@ namespace LicoreriaElMaguey.Clases
             },
             new Reporte
             {
-                Nombre = "Productos más vendidos (fn_productos_mas_vendidos)",
+                Nombre = "Productos más vendidos",//(fn_productos_mas_vendidos)
                 Sentencia = "SELECT * FROM dbo.fn_productos_mas_vendidos(@inicio, @fin) ORDER BY POSICION, PRODUCTO;",
                 UsaFechas = true,
                 ColumnaTotal = "IMPORTE_VENDIDO"
             },
             new Reporte
             {
-                Nombre = "Inventario (vw_inventario_productos)",
+                Nombre = "Inventario",//(vw_inventario_productos)
                 Sentencia = "SELECT * FROM dbo.vw_inventario_productos ORDER BY ESTADO_STOCK, PRODUCTO;",
                 ColumnaTotal = "VALOR_INVENTARIO"
             },
             new Reporte
             {
-                Nombre = "Ventas por empleado (vw_ventas_por_empleado)",
+                Nombre = "Ventas por empleado",//(vw_ventas_por_empleado)
                 Sentencia = "SELECT * FROM dbo.vw_ventas_por_empleado ORDER BY TOTAL_VENDIDO DESC;",
                 ColumnaTotal = "TOTAL_VENDIDO"
             },
             new Reporte
             {
-                Nombre = "Clientes frecuentes (vw_clientes_frecuentes)",
+                Nombre = "Clientes frecuentes",//(vw_clientes_frecuentes)
                 Sentencia = "SELECT * FROM dbo.vw_clientes_frecuentes ORDER BY TOTAL_ACUMULADO DESC;",
                 ColumnaTotal = "TOTAL_ACUMULADO"
             },
             new Reporte
             {
-                Nombre = "Auditoría de precios (trigger)",
+                Nombre = "Auditoría de precios",//(trigger)
                 Sentencia = "SELECT A.iID_AUDITORIA AS FOLIO, P.vNAME_BOTELLA AS PRODUCTO, " +
                             "A.iPRECIO_ANTERIOR AS PRECIO_ANTERIOR, A.iPRECIO_NUEVO AS PRECIO_NUEVO, " +
                             "A.dtFECHA_CAMBIO AS FECHA, A.vUSUARIO AS USUARIO " +
@@ -75,7 +75,7 @@ namespace LicoreriaElMaguey.Clases
             },
             new Reporte
             {
-                Nombre = "Ventas canceladas (trigger)",
+                Nombre = "Ventas canceladas",//(trigger)
                 Sentencia = "SELECT iID_AUDITORIA AS FOLIO_AUDITORIA, iID_VENTA AS FOLIO_VENTA, " +
                             "dtFECHA_VENTA AS FECHA_VENTA, dTOTAL AS TOTAL, " +
                             "dtFECHA_CANCELA AS FECHA_CANCELACION, vUSUARIO AS USUARIO " +

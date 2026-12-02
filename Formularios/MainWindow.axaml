@@ -34,6 +34,7 @@
 
             <TextBlock Classes="titulo" Text="Administración" />
             <WrapPanel>
+                <Button Content="Reportes" Width="170" Margin="0,0,8,8" Click="btnReportes_Click" />
                 <Button Content="Respaldo y restauración" Width="200" Margin="0,0,8,8" Click="btnRespaldo_Click" />
                 <Button Content="Probar conexión" Width="170" Margin="0,0,8,8" Click="btnProbar_Click" />
             </WrapPanel>
